@@ -13,16 +13,6 @@ const croppCoords = ref<CroppCoords>({
 
 const isSelectArea = ref(false);
 
-// Img render
-const orientationImg = ref<"horizont" | "vert">("horizont")
-const onloadImg = (e: Event) => {
-  const img = e.target as HTMLImageElement;
-
-  orientationImg.value = img.naturalHeight > img.naturalWidth ?
-    'vert' :
-    'horizont'
-}
-
 // Upload File
 const onLoadFile = (e: ProgressEvent<FileReader>) => {
   imgUrl.value = e.target?.result as string
@@ -113,9 +103,7 @@ const previewRect = computed(() => ({
     <img 
       :src="imgUrl" 
       alt="Preview" 
-      :class="`img_${orientationImg}`"
       draggable="false" 
-      @load="onloadImg"
     />
 
     <div
@@ -133,21 +121,18 @@ const previewRect = computed(() => ({
   height: 200px;
   position: relative;
   overflow: hidden;
+  
+  > img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
 }
 
 .preview {
   position: absolute;
 }
 
-.img_horizont {
-  width: 100%;
-  height: auto;
-}
-
-.img_vert {
-  height: 100%;
-  width: auto;
-}
 
 .preview__area {
   box-shadow: 0 0 0 1000px rgba(0, 0, 0, .7);
